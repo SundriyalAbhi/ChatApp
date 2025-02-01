@@ -28,7 +28,7 @@ app.use("/auth",AuthRouter)
 app.use("/message",MessageRouter)
 const server = createServer(app)
 const io = new Server(server,{
-  cors:"http://localhost:3000",
+  cors:process.env.CORS_PORT||"http://localhost:3000",
   methods:["GET","POST"]
 
 });
