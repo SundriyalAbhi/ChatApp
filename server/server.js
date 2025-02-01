@@ -17,6 +17,13 @@ app.use(bodyparser.json({
 app.use(morgan("dev"))
 connectdb()
 
+app.get("/",(req,res)=>{
+  try {
+      res.send("Hello")
+  } catch (error) {
+      console.log(error);
+  }
+})
 app.use("/auth",AuthRouter)
 app.use("/message",MessageRouter)
 const server = createServer(app)
