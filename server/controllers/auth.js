@@ -1,0 +1,41 @@
+const User = require("../models/user");
+const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
+
+exports.signup = async(req,res)=>{
+    try {
+        const checkuser = await User.findOne({email:req.body.email})
+        if(checkuser){
+            res.status(409).send("User already exists")
+            return;
+        }
+        const {password} = req.body
+        const salt = await bcrypt.genSalt(10)
+        const hashedPassword = await bcrypt.hash(password,salt)
+        const userTobeadded = new User({...req.body,password:hashedPassword})
+        const user = await userTobeadded.save()
+        res.send({user,msg:"user created"})
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+exports.signin = async(req,res)=>{
+    try {
+        const { email, password } = req.body
+        const user = await User.findOne({email:email})
+        if(user){
+            const verify = await bcrypt.compare(password,user.password)
+            if(verify){
+                const token = jwt.sign({email,password},process.env.SECRET,{expiresIn:"1hr"})
+                res.send({token,msg:"Welcome"})
+            }else{
+                res.status(401).send("Wrong Password")
+            }
+        }else{
+            res.status(404).send("user does not Exists")
+        }
+    } catch (error) {
+        console.log(error);
+    }
+}

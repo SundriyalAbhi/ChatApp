@@ -1,0 +1,36 @@
+const express = require("express")
+const bodyparser = require("body-parser")
+const cors = require("cors")
+const morgan = require("morgan")
+const dotenv = require("dotenv")
+const { createServer } = require('node:http');
+const { Server } = require('socket.io');
+const { connectdb } = require("./Config/db")
+const AuthRouter = require("./routes/auth")
+const MessageRouter = require("./routes/message")
+const app = express()
+dotenv.config({path:"./Config/config.env"})
+app.use(cors())
+app.use(bodyparser.json({
+    limit:"30mb"
+}))
+app.use(morgan("dev"))
+connectdb()
+
+app.use("/auth",AuthRouter)
+app.use("/message",MessageRouter)
+const server = createServer(app)
+const io = new Server(server,{
+  cors:"http://localhost:3000",
+  methods:["GET","POST"]
+
+});
+io.on("connection",(socket)=>{
+  console.log("user is connected",socket.id);
+  io.on("disconnected",()=>{
+    console.log("user is disconnected");
+  })
+})
+server.listen(process.env.PORT,()=>{
+    console.log("server is running");
+})
