@@ -33,12 +33,16 @@ app.get("/",(req,res)=>{
 app.use("/auth",AuthRouter)
 app.use("/message",MessageRouter)
 const server = createServer(app)
-const io = new Server(server,{
-cors:{
-  origin:process.env.CORS_PORT||"http://localhost:3000",
-  methods:["GET","POST"]
-  }
+const io = new Server(server, {
+  cors: {
+    origin: process.env.CORS_PORT || "http://localhost:3000",
+    methods: ["GET", "POST"],
+    credentials: true,
+  },
+  pingTimeout: 60000,
+  pingInterval: 25000,
 });
+
 io.on("connection",(socket)=>{
   console.log("user is connected",socket.id);
   io.on("disconnected",()=>{
