@@ -10,7 +10,13 @@ const AuthRouter = require("./routes/auth")
 const MessageRouter = require("./routes/message")
 const app = express()
 dotenv.config({path:"./Config/config.env"})
-app.use(cors())
+app.use(
+  cors({
+    origin: "https://chat-app-rho-gray.vercel.app", 
+    methods: ["GET", "POST"],
+    credentials: true,
+  })
+);
 app.use(bodyparser.json({
     limit:"30mb"
 }))
@@ -28,9 +34,10 @@ app.use("/auth",AuthRouter)
 app.use("/message",MessageRouter)
 const server = createServer(app)
 const io = new Server(server,{
-  cors:process.env.CORS_PORT||"http://localhost:3000",
+cors:{
+  origin:process.env.CORS_PORT||"http://localhost:3000",
   methods:["GET","POST"]
-
+  }
 });
 io.on("connection",(socket)=>{
   console.log("user is connected",socket.id);
