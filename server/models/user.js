@@ -1,6 +1,6 @@
 const { default: mongoose } = require("mongoose");
 
-const UserSchemac= mongoose.Schema({
+const UserSchema= mongoose.Schema({
     username:{
       type:String,
       required:true
@@ -16,7 +16,7 @@ const UserSchemac= mongoose.Schema({
         required:true
     },
 
-    ProfilPic:{
+    ProfilePicture:{
         type:String
     },
 
@@ -42,5 +42,5 @@ const UserSchemac= mongoose.Schema({
 
 },{timestamps:true});
 
-const User = mongoose.model("User",UserSchemac)
+const User = mongoose.model("User",UserSchema)
 module.exports = User

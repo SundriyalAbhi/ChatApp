@@ -1,5 +1,6 @@
 const Message = require("../models/message");
 const User = require("../models/user");
+const { getReceiverSocketId, io } = require("../SOCKETIO/socketio");
 
 
 
@@ -38,6 +39,11 @@ exports.sendMessage = async(req,res)=>{
         })
 
         await NewMessage.save()
+        const reciverSocketId = getReceiverSocketId(reciverId)
+        if(reciverSocketId){
+            console.log(reciverSocketId,"reciver");
+            io.to(reciverSocketId).emit("newMessage",NewMessage)
+        }
 
         res.status(201).send({NewMessage,msg:"Message Send"})
     } catch (error) {

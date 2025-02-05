@@ -1,69 +1,66 @@
 const User = require("../models/user");
 
-exports.getUserForSidebar = async(req,res)=>{
+exports.getUserForSidebar = async (req, res) => {
     try {
-        const loggedInUserId = req.userId
-        const filteredUser = await User.find({_id:{$ne:loggedInUserId}})
-        console.log(loggedInUserId);
-        
-        res.status(200).send({filteredUser,msg:"UserForSidebar"})
+        const loggedInUserId = req.userId;
+        const filteredUser = await User.find({ _id: { $ne: loggedInUserId } });
+        res.status(200).send({ filteredUser, msg: "User For Sidebar" });
     } catch (error) {
         console.log(error);
-        res.status(500).send({error:"Internal server error"})
+        res.status(500).send({ error: "Internal server error" });
     }
-}
+};
 
-exports.getSuggestions = async(req,res)=>{
+exports.getSuggestions = async (req, res) => {
     try {
-        const {userId} = req;
-        const user = await User.findOne({_id:userId})
-        const suggestion = await User.find({
-            _id:{$nin:userId},
-            _id:{$nin:user.friendRequestSent},
-            _id:{$nin:user.friendRequestReceived}
-        })
-        res.send(suggestion)
+        const { userId } = req;
+        const user = await User.findOne({ _id: userId });
+        const suggestions = await User.find({
+            _id: { $nin: [userId, ...user.friendRequestSent, ...user.friendRequestReceived] }
+        });
+        res.send(suggestions);
     } catch (error) {
         console.log(error);
+        res.status(500).send({ error: "Internal server error" });
     }
-}
+};
 
-exports.sendFriendRequest =async (req,res)=>{
+exports.sendFriendRequest = async (req, res) => {
     try {
-        const {reciverId} = req.query;
-        const {userId} = req;
+        const { receiverId } = req.query;
+        const { userId } = req;
 
-        await User.findByIdAndUpdate(userId,{
-            $push:{friendRequestSent:reciverId}
-        })
+        await User.findByIdAndUpdate(userId, {
+            $push: { friendRequestSent: receiverId }
+        });
 
-        await User.findByIdAndUpdate(reciverId,{
-            $push:{friendRequestSent:userId}
-        })
+        await User.findByIdAndUpdate(receiverId, {
+            $push: { friendRequestReceived: userId }
+        });
 
-     res.send("Sent!")
+        res.send("Sent!");
     } catch (error) {
         console.log(error);
+        res.status(500).send({ error: "Internal server error" });
     }
-}
+};
 
-exports.acceptFriendRequest = async(req,res)=>{
+exports.acceptFriendRequest = async (req, res) => {
     try {
-        const {senderId} = req.query;
-        const {userId} = req;
-        
+        const { senderId } = req.query;
+        const { userId } = req;
 
-        await User.findByIdAndUpdate(senderId,{
-            $pull:{friendRequestSent:userId}
-        })
+        await User.findByIdAndUpdate(senderId, {
+            $pull: { friendRequestSent: userId }
+        });
 
-        await User.findByIdAndUpdate(userId,{
-            $pull:{friendRequestSent:senderId}
-        })
+        await User.findByIdAndUpdate(userId, {
+            $pull: { friendRequestReceived: senderId }
+        });
 
-        res.send("Added")
-
+        res.send("Added");
     } catch (error) {
         console.log(error);
+        res.status(500).send({ error: "Internal server error" });
     }
-}
+};
