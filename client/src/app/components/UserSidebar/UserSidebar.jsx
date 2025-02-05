@@ -1,13 +1,19 @@
-import { AuthContext } from '@/app/context/AuthContext'
-import { MessageContext } from '@/app/context/MessageContext';
-import { SidebarContext } from '@/app/context/SidebarContext'
-import React, { useContext, useEffect, useState } from 'react'
+import { AuthContext } from "@/app/context/AuthContext";
+import { MessageContext } from "@/app/context/MessageContext";
+import { SidebarContext } from "@/app/context/SidebarContext";
+import { useSocket } from "@/Utils/Socket";
+import { useRouter } from "next/navigation";
+import React, { useContext, useEffect, useState } from "react";
 
-export const UserSidebar = () => {
+export const UserSidebar = ({setShowchats}) => {
   const { getUserForSidebar, AuthData } = useContext(AuthContext);
   const { Sidebardispatch, UserSidebarData } = useContext(SidebarContext);
-  const {reciverdispatch,msgdispatch,GetMessage} = useContext(MessageContext)
+  const { reciverdispatch, msgdispatch, GetMessage } =
+    useContext(MessageContext);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
+  const { socket, onlineUsers } = useSocket();
+  const [hover,Sethover] = useState()
+  const router = useRouter()
 
   async function UserForSidebar() {
     try {
@@ -24,35 +30,38 @@ export const UserSidebar = () => {
     }
   }
 
-  async function GETMESSAGES(authdata,val) {
+  async function GETMESSAGES(authdata, val) {
     try {
 
-        let data =await GetMessage(authdata,val)
-
-        if(data){
-            msgdispatch({
-                type:"Get_Message",
-                payload:data
-            })
-
-        }
-        
+      msgdispatch({
+        type: "Get_Message",
+        payload: "",
+      });
+      let data = await GetMessage(authdata, val);
+      if (data) {
+        msgdispatch({
+          type: "Get_Message",
+          payload: data,
+        });
+      }
     } catch (error) {
-        console.log(error);
+      console.log(error);
     }
   }
 
-  function ReciverDataHandler(authdata,val){
+  function ReciverDataHandler(authdata, val,id) {
     try {
-        reciverdispatch({
-            type:"Provider_Data",
-            payload:val
-        })
+      Sethover(id)
+      reciverdispatch({
+        type: "Provider_Data",
+        payload: val,
+      });
 
-        GETMESSAGES(authdata,val)
+      setShowchats(false)
 
+       GETMESSAGES(authdata, val);
     } catch (error) {
-        console.log(error);
+      console.log(error);
     }
   }
 
@@ -61,11 +70,9 @@ export const UserSidebar = () => {
   }, []);
 
   if (!isDataLoaded) {
-    return <p>Loading...</p>; 
+    return <p>Loading...</p>;
   }
 
-  console.log(UserSidebarData);
-  
 
   return (
     <div
@@ -74,41 +81,67 @@ export const UserSidebar = () => {
         width: "25%",
         height: "100vh",
         overflowY: "scroll",
-        backgroundColor: "#121212",
+        backgroundColor: "rgba(0, 0, 0, 0.48)",
         color: "white",
         scrollbarWidth: "none",
       }}
     >
-      <div style={{ padding: "1rem" }}>
+      <div className="d-flex justify-content-between" style={{ padding: "1rem",backgroundColor:"rgba(0, 0, 0, 0.69)" }}>
         <h2 style={{ color: "#FFFFFF" }}>Chats</h2>
-      </div>
-
-      <div>
-        {UserSidebarData.filteredUser?.map((user, id) => (
-          <div
-            key={id}
-            className="d-flex align-items-center p-3"
-            style={{
-              backgroundColor: "#1F1F1F",
-              borderRadius: "10px",
-              cursor: "pointer",
-              marginBottom: "10px",
-              width:"370px"
-            }}
-            onClick={() => ReciverDataHandler(AuthData, user)}
-          >
-            <img
-              src={user.profilepic || "https://via.placeholder.com/30"}
+        <img
+              src={AuthData.ProfilePicture
+                || "https://via.placeholder.com/30"}
               alt="Profile"
               className="rounded-circle"
               width="40"
               height="40"
-              style={{ marginRight: "1rem" }}
+              style={{ marginRight: "1rem",cursor:"pointer" }}
+              onClick={()=>{
+                router.push("/pages/Profile")
+              }}
             />
-            <h4 style={{ color: "white" }}>{user.username}</h4>
-          </div>
-        ))}
       </div>
+
+      <div>
+  {UserSidebarData.filteredUser?.map((user, id) => (
+    <div
+      key={id}
+      className="d-flex align-items-center p-3"
+      style={{
+        backgroundColor:hover==id?"rgba(77, 73, 73, 0.42)":"rgba(28, 27, 27, 0.59)",
+        borderRadius: "10px",
+        cursor: "pointer",
+        marginBottom: "10px",
+        width: "360px",
+      }}
+      onClick={() => ReciverDataHandler(AuthData, user,id)}
+    >
+      <div className="position-relative">
+        <img
+          src={user.ProfilePicture || "https://via.placeholder.com/30"}
+          alt="Profile"
+          className="rounded-circle"
+          width="40"
+          height="40"
+          style={{ marginRight: "1rem" }}
+        />
+        {onlineUsers.includes(user?._id) && (
+          <span
+            className="position-absolute bg-success rounded-circle border border-white"
+            style={{
+              width: "12px",
+              height: "12px",
+              bottom: "0",
+              right: "15px",
+            }}
+          ></span>
+        )}
+      </div>
+
+      <h4 style={{ color: "white" }}>{user.username}</h4>
+    </div>
+  ))}
+</div>
     </div>
   );
 };

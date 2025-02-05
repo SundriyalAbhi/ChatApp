@@ -1,16 +1,15 @@
 "use client"
 
+import { socket } from "@/Utils/Socket"
 import { API, baseURL } from "@/Utils/Utils"
 import { Children, createContext, useReducer } from "react"
 
 let reciverData = {}
-let MessageData = {}
+let MessageData = {};
 
 export const MessageContext = createContext()
 
 async function SendMessage(authData,body) {
-    console.log(body);
-    
     try {
         API.interceptors.request.use((req)=>{
             req.headers.authorization = `bearer ${authData.token}`
@@ -25,8 +24,6 @@ async function SendMessage(authData,body) {
 
 async function GetMessage(authData,body) {
     try {
-        console.log(body);
-        
         API.interceptors.request.use((req)=>{
             req.headers.authorization = `bearer ${authData.token}`
             return req
@@ -48,15 +45,25 @@ function reducer(state,action){
     }
 }
 
-function msgreducer(msgstate,action){
+function msgreducer(msgstate, action) {
     switch (action.type) {
-        case "Get_Message":
-            let NewState = {...action.payload}
-            return NewState
-        default:
-            msgstate;
+      case "Get_Message":
+        let newState = {...action.payload}
+        return newState
+
+        case "Get_Socket_Message":
+        return {
+            ...msgstate,
+            messages: [
+              ...(msgstate.messages || []), 
+              action.payload,
+            ],
+          };
+      default:
+        return msgstate;
     }
-}
+  }
+  
 
 export const MessageProvider =({children})=>{
    const [state,reciverdispatch] = useReducer(reducer,reciverData)

@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation';
 import React, { useContext, useEffect, useState } from 'react'
 
 export const MyProfile = () => {
-    const{AuthData,getprofile,deleteaccount,dispatch,profileupdate} = useContext(AuthContext)
+    const{AuthData,getprofile,deleteaccount,dispatch,profileupdate,Authdispatch} = useContext(AuthContext)
     const [userProfile, setUserProfile] = useState({});
     const [ProfileModal, setProfileModal] = useState(false);
     const [Updatedprofile,Updateprofile] = useState({})
@@ -11,7 +11,7 @@ export const MyProfile = () => {
     const UserData = AuthData
     async function getUserprofile(authData) {
         try {
-          const data = await getprofile(authData)
+        const data = await getprofile(authData)
         setUserProfile({ ...data.myprofile })
         console.log(userProfile);
         } catch (error) {
@@ -52,7 +52,7 @@ export const MyProfile = () => {
           dispatch({
             type:"SIGN_OUT"
           })
-          router.push("/")
+          router.push("/pages/Auth")
         }
       } catch (error) {
         console.log(error);
@@ -70,7 +70,7 @@ export const MyProfile = () => {
             <div className="card-body text-center">
               <h3 className="card-title">UserName:{userProfile.username}</h3>
               <img
-        src={`${AuthData?.profilepic || "https://via.placeholder.com/30"}`}
+        src={`${AuthData?.ProfilePicture || "https://via.placeholder.com/30"}`}
         alt="Profile"
         className="rounded-circle"
         width="200"
@@ -78,6 +78,15 @@ export const MyProfile = () => {
         style={{marginRight:"40px"}}
       />
               <p className="card-text mt-4">Email: {userProfile.email}</p>
+
+        <button className='btn btn-warning'
+        onClick={()=>{
+          Authdispatch({
+            type:"SIGN_OUT"
+          })
+          router.push("/")
+        }}
+        >Log Out</button>
 
 
 <br />
