@@ -27,8 +27,8 @@ exports.signin = async(req,res)=>{
         if(user){
             const verify = await bcrypt.compare(password,user.password)
             if(verify){
-                const token = jwt.sign({email,password},process.env.SECRET,{expiresIn:"1hr"})
-                res.send({token,msg:"Welcome"})
+                const token = jwt.sign({email,password},process.env.SECRET)
+                res.send({token,userId:user._id,ProfilePicture:user.ProfilePicture,msg:"Welcome"})
             }else{
                 res.status(401).send("Wrong Password")
             }
