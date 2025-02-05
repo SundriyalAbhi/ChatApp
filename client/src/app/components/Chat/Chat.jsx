@@ -1,10 +1,8 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 import {socket, useSocket} from '@/Utils/Socket'
 import { MessageContext } from '@/app/context/MessageContext'
 import { AuthContext } from '@/app/context/AuthContext'
 import { Loading } from './Loading'
-import ChatIMG from "@/Images/chatIMG.webp"
-import Picker from 'emoji-picker-react';
 
 export const Chat = () => {
     const [connected,Setconnected] = useState(false)
@@ -35,6 +33,17 @@ export const Chat = () => {
         }
     }
 
+    const lastMsgRef = useRef();
+    useEffect(() => {
+      setTimeout(() => {
+        if (lastMsgRef.current) {
+          lastMsgRef.current.scrollIntoView({
+            behavior: "smooth",
+          });
+        }
+      }, 200);
+    }, [MessageData]);
+
     // const onEmojiClick = (event, emojiObject) => {
     //   // console.log(emojiObject.srcElement.src);
       
@@ -48,6 +57,8 @@ useEffect(() => {
   
   if (socket) {
     socket.on("newMessage", (newMessage) => {
+      const notification = new Audio("/notification.mp3");
+      notification.play();
       msgdispatch({
         type: "Get_Socket_Message",
         payload:newMessage,
@@ -82,7 +93,6 @@ useEffect(() => {
       width: "80%",
       height: "100vh",
       backgroundColor: "rgba(0, 0, 0, 0.28)",
-      // backgroundImage: `url(${ChatIMG.src})`,
       backgroundSize: "cover",
       backgroundPosition: "center",
     }}
@@ -151,7 +161,7 @@ useEffect(() => {
 
   const isNewDay = currentDate !== previousDate;
   return (
-    <div key={i}>
+    <div key={i} ref={lastMsgRef}>
       {isNewDay && (
         <div className='d-flex justify-content-center align-items-center' style={{ color: "white", margin: "10px 0"}}>
           <p style={{twidth:"80px",backgroundColor:"rgba(0, 0, 0, 0.28)",borderRadius:"4px",padding: "10px 10px 8px" }}>
