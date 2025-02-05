@@ -19,7 +19,7 @@ app.use(
 app.use(bodyparser.json({
     limit:"30mb"
 }))
-// app.use(morgan("dev"))
+app.use(morgan("dev"))
 connectdb()
 
 app.get("/",(req,res)=>{
