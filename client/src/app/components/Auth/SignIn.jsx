@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react'
 // import './formstyle.css'
 import { AuthContext } from '@/app/context/AuthContext'
 import { useRouter } from 'next/navigation'
-
+import { Bounce, toast } from 'react-toastify';
 
 
 export const SignIn = ({setMode}) => {
@@ -16,9 +16,29 @@ export const SignIn = ({setMode}) => {
           if (formData?.email !== undefined && formData?.password !== undefined) {
             const logindata = await UserSignIn(formData);
             if(logindata==404){
-              alert("user does not Exists")
+              toast.error("user does not Exists", {
+                position: "top-center",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+                transition: Bounce,
+                })
             }else if(logindata==401){
-              alert("Wrong Password")
+              toast.error("Wrong Password", {
+                position: "top-center",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+                transition: Bounce,
+                })
             }
             Authdispatch({
               type: "SIGN_IN",
@@ -28,7 +48,17 @@ export const SignIn = ({setMode}) => {
               router.push("/");
             }
           } else {
-            alert("Please fill out form")
+            toast.error("Please fill out form", {
+              position: "top-center",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: false,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: "light",
+              transition: Bounce,
+              })
           }    
         } catch (error) {
           console.log(error);

@@ -3,6 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { AuthProvider } from "./context/AuthContext";
 import { MessageProvider } from "./context/MessageContext";
 import { SiderbarProvider } from "./context/SidebarContext";
+import { ToastContainer, toast } from 'react-toastify';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
        <SiderbarProvider>
        <MessageProvider>
        <AuthProvider>
+       <ToastContainer />
         {children}
         </AuthProvider>
        </MessageProvider>
