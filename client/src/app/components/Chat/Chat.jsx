@@ -14,6 +14,7 @@ export const Chat = () => {
     const { socket, onlineUsers } = useSocket();
     const [chosenEmoji, setChosenEmoji] = useState(false);
     const isUserOnline = onlineUsers.includes(reciverData?._id)
+    const reciverIdRef = useRef(reciverData._id);
     
     
     
@@ -54,36 +55,42 @@ export const Chat = () => {
     // };
     
 
-useEffect(() => {
-  
-  if (socket) {
-    socket.on("newMessage", (data) => {
-      toast.info(`You have New Message From ${data.Name}`, {
-        position: "top-center",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "dark",
-        transition: Bounce,
-        zIndex: 9999,
-        })
-      const notification = new Audio("/notification.mp3");
-      notification.play();
-      msgdispatch({
-        type: "Get_Socket_Message",
-        payload:data.Msg,
-      });
-    });
 
-    // Clean up the socket event
-    return () => {
-      socket.off("newMessage");
-    };
-  }
-}, [socket, msgdispatch]);
+    useEffect(() => {
+      reciverIdRef.current = reciverData._id;
+    }, [reciverData._id]);
+    
+    useEffect(() => {
+      if (socket) {
+        socket.on("newMessage", (data) => {
+          toast.info(`You have New Message From ${data.Name}`, {
+            position: "top-center",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            theme: "dark",
+            transition: Bounce,
+            zIndex: 9999,
+          });
+    
+          const notification = new Audio("/notification.mp3");
+          notification.play();
+    
+          if (data.Msg.senderId === reciverIdRef.current) {
+            msgdispatch({
+              type: "Get_Socket_Message",
+              payload: data.Msg,
+            });
+          }
+        });
+    
+        return () => {
+          socket.off("newMessage");
+        };
+      }
+    }, [socket, msgdispatch]);
 
 
     useEffect(()=>{
