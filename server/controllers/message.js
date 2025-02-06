@@ -30,7 +30,7 @@ exports.sendMessage = async(req,res)=>{
         const {text,image} = req.body
         const {id:reciverId} = req.params
         const senderId = req.userId
-
+        const reciverName = await User.findOne({_id:reciverId})
         const NewMessage = new Message({
             text,
             image,
@@ -41,8 +41,7 @@ exports.sendMessage = async(req,res)=>{
         await NewMessage.save()
         const reciverSocketId = getReceiverSocketId(reciverId)
         if(reciverSocketId){
-            console.log(reciverSocketId,"reciver");
-            io.to(reciverSocketId).emit("newMessage",NewMessage)
+            io.to(reciverSocketId).emit("newMessage",{Msg:NewMessage,Name:reciverName.username})
         }
 
         res.status(201).send({NewMessage,msg:"Message Send"})

@@ -3,6 +3,7 @@ import {socket, useSocket} from '@/Utils/Socket'
 import { MessageContext } from '@/app/context/MessageContext'
 import { AuthContext } from '@/app/context/AuthContext'
 import { Loading } from './Loading'
+import { Bounce, toast } from 'react-toastify'
 
 export const Chat = () => {
     const [connected,Setconnected] = useState(false)
@@ -56,12 +57,24 @@ export const Chat = () => {
 useEffect(() => {
   
   if (socket) {
-    socket.on("newMessage", (newMessage) => {
+    socket.on("newMessage", (data) => {
+      toast.info(`You have New Message From ${data.Name}`, {
+        position: "top-center",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: false,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "dark",
+        transition: Bounce,
+        zIndex: 9999,
+        })
       const notification = new Audio("/notification.mp3");
       notification.play();
       msgdispatch({
         type: "Get_Socket_Message",
-        payload:newMessage,
+        payload:data.Msg,
       });
     });
 

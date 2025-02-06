@@ -1,5 +1,5 @@
 import React, { useContext, useState } from 'react'
-// import './formstyle.css'
+import { Bounce, toast } from 'react-toastify'
 import { AuthContext } from '@/app/context/AuthContext'
 export const SignUp = ({setMode}) => {
     const[formData,setFormData] = useState({})
@@ -14,10 +14,30 @@ export const SignUp = ({setMode}) => {
                 setMode("signin")
               }
             }else{
-              alert("Passwords donot match")
+              toast.error("Passwords donot match", {
+                position: "top-center",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+                transition: Bounce,
+                })
             }
           } else {
-            alert("Please fill out form")
+            toast.error("Please fill out form", {
+              position: "top-center",
+              autoClose: 5000,
+              hideProgressBar: false,
+              closeOnClick: false,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: "light",
+              transition: Bounce,
+              })
           }
         } catch (error) {
           console.log(error);
