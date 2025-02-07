@@ -20,7 +20,6 @@ export const HomeMain = () => {
 
   },[AuthData])
 
-  
   return (
    <>
    <div className='d-flex'>
