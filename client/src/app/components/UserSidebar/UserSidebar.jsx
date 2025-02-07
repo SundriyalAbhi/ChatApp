@@ -69,9 +69,6 @@ export const UserSidebar = ({setShowchats}) => {
     UserForSidebar();
   }, []);
 
-  if (!isDataLoaded) {
-    return <p>Loading...</p>;
-  }
 
 
   return (
@@ -103,7 +100,13 @@ export const UserSidebar = ({setShowchats}) => {
       </div>
 
       <div>
-  {UserSidebarData.filteredUser?.map((user, id) => (
+      {!isDataLoaded?<div className="d-flex justify-content-center  align-items-center"
+    style={{
+      flex: 1,
+      overflowY: "auto",
+      padding: "1rem",
+      backgroundColor:"transparent"
+    }}><h1 style={{color:"white"}}>Loading ....</h1></div>:UserSidebarData.filteredUser?.map((user, id) => (
     <div
       key={id}
       className="d-flex align-items-center p-3"

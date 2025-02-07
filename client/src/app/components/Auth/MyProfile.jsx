@@ -1,6 +1,7 @@
 import { AuthContext } from '@/app/context/AuthContext'
 import { useRouter } from 'next/navigation';
 import React, { useContext, useEffect, useState } from 'react'
+import { Bounce, toast } from 'react-toastify';
 
 export const MyProfile = () => {
     const{AuthData,getprofile,deleteaccount,dispatch,profileupdate,Authdispatch} = useContext(AuthContext)
@@ -13,7 +14,6 @@ export const MyProfile = () => {
         try {
         const data = await getprofile(authData)
         setUserProfile({ ...data.myprofile })
-        console.log(userProfile);
         } catch (error) {
         console.log(error);
         }
@@ -51,6 +51,17 @@ export const MyProfile = () => {
         if(status==200){
           dispatch({
             type:"SIGN_OUT"
+          })
+          toast.info("logout successful",{
+            position: 'top-center',
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: 'light',
+            transition: Bounce,
           })
           router.push("/pages/Auth")
         }
