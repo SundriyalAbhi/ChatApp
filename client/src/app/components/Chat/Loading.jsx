@@ -9,7 +9,8 @@ export const Loading = () => {
       flex: 1,
       overflowY: "auto",
       padding: "1rem",
-      backgroundColor:"transparent"
+      backgroundColor:"transparent",
+      scrollbarWidth:"none"
     }}><h1 className='text-gray-600 text-xl font-bold' style={{fontSize:"50px"}}>Loading ....</h1></div>
   )
 }
