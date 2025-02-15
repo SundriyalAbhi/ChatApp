@@ -84,14 +84,12 @@ export const UserSidebar = ({setShowchats}) => {
       }}
     >
       <div className="d-flex justify-content-between" style={{ padding: "1rem",backgroundColor:"#090e19" }}>
-        <h2 style={{ color: "#FFFFFF" }}>Chats</h2>
+        <h2 className="text-white font-medium" style={{ color: "#FFFFFF" ,fontSize:"40px" }}>Chats</h2>
         <img
               src={AuthData.ProfilePicture
                 || "https://via.placeholder.com/30"}
               alt="Profile"
-              className="rounded-circle"
-              width="40"
-              height="40"
+              className="rounded-circle w-12 h-14"
               style={{ marginRight: "1rem",cursor:"pointer" }}
               onClick={()=>{
                 router.push("/pages/Profile")
@@ -106,13 +104,12 @@ export const UserSidebar = ({setShowchats}) => {
       overflowY: "auto",
       padding: "1rem",
       backgroundColor:"transparent"
-    }}><h1 style={{color:"white"}}>Loading ....</h1></div>:UserSidebarData.filteredUser?.map((user, id) => (
+    }}><h1 className="text-white text-xl font-bold">Loading ....</h1></div>:UserSidebarData.filteredUser?.map((user, id) => (
     <div
       key={id}
       className="d-flex align-items-center p-3 mt-2"
       style={{
         backgroundColor:hover==id?"#0f172a":"#0b101d",
-        // borderRadius: "10px",
         boxShadow:hover==id?"0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)":"none",
         border:hover==id?"3px solid black":"none",
         cursor: "pointer",
@@ -125,9 +122,7 @@ export const UserSidebar = ({setShowchats}) => {
         <img
           src={user.ProfilePicture || "https://via.placeholder.com/30"}
           alt="Profile"
-          className="rounded-circle"
-          width="40"
-          height="40"
+          className="rounded-circle w-12 h-14"
           style={{ marginRight: "1rem" }}
         />
         {onlineUsers.includes(user?._id) && (
@@ -143,7 +138,7 @@ export const UserSidebar = ({setShowchats}) => {
         )}
       </div>
 
-      <h4 style={{ color: "white" }}>{user.username}</h4>
+      <h4 className="text-white text-xl font-bold">{user.username}</h4>
     </div>
   ))}
 </div>

@@ -10,6 +10,6 @@ export const Loading = () => {
       overflowY: "auto",
       padding: "1rem",
       backgroundColor:"transparent"
-    }}><h1>Loading ....</h1></div>
+    }}><h1 className='text-gray-600 text-xl font-bold' style={{fontSize:"50px"}}>Loading ....</h1></div>
   )
 }
