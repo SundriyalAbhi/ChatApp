@@ -6,6 +6,7 @@ import { Loading } from "./Loading";
 import { Bounce, toast } from "react-toastify";
 import "@/app/components/Css/style.css";
 import { IoSendOutline } from "react-icons/io5";
+import '@/app/style.css';
 
 export const Chat = () => {
   const [connected, Setconnected] = useState(false);
@@ -126,7 +127,7 @@ export const Chat = () => {
   return (
     <>
       <div
-        className="d-flex flex-column"
+        className="flex flex-col"
         style={{
           width: "80%",
           height: "100vh",
@@ -157,18 +158,19 @@ export const Chat = () => {
                 reciverData?.ProfilePicture || "https://via.placeholder.com/30"
               }
               alt="Profile"
-              className="rounded-circle"
-              width="40"
-              height="40"
+              className="rounded-circle w-12 h-14"
+              // width="40"
+              // height="40"
               style={{ marginRight: "1rem" }}
             />
             <div>
               <h4
-                className="d-flex flex-column justify-content-center align-items-center"
+                className="flex flex-col justify-items-center items-center text-white text-xl font-bold"
                 style={{ color: "white" }}
               >
                 {reciverData?.username}
-                <span style={{ color: "white", fontSize: "12px" }}>
+                <span className="text-white text-sm font-normal"
+                >
                   {isUserOnline == true ? "Online" : "Offline"}
                 </span>
               </h4>
@@ -256,13 +258,11 @@ export const Chat = () => {
                           "https://via.placeholder.com/30"
                         }`}
                         alt="Profile"
-                        className="rounded-circle"
-                        width="40"
-                        height="40"
+                        className="rounded-circle w-10 h-12"
                         style={{ marginRight: "1rem" }}
                       />
                       <div
-                        className={`d-flex flex-column align-items-start`}
+                        className={`flex flex-col items-start`}
                         style={{
                           color: "white",
                           padding: "10px 10px 0px",
@@ -270,7 +270,6 @@ export const Chat = () => {
                           maxWidth: "350px",
                           fontFamily: "'Roboto', sans-serif",
                           wordBreak: "break-word",
-                          // marginBottom: "1px",
                           alignSelf:
                             ele.senderId === reciverData._id
                               ? "flex-end"
@@ -291,13 +290,12 @@ export const Chat = () => {
                         >
                           {ele.text}
                         </p>
-                        <div style={{ alignSelf: "flex-end" }}>
+                        <div className="flex self-end">
                           <span
                             className="ms-5 text-muted"
                             style={{
                               fontSize: "10px",
                               alignSelf: "flex-end",
-                              // marginBottom: "5px",
                             }}
                           >
                             {new Date(ele.createdAt).toLocaleTimeString(
@@ -367,7 +365,7 @@ export const Chat = () => {
                   backgroundColor: "transparent",
                 }}
               >
-                <h1>{`Start Chating With ${reciverData?.username}`}</h1>
+                <h1 className="text-gray-700 font-medium" style={{fontSize:"50px"}}>{`Start Chating With ${reciverData?.username}`}</h1>
               </div>
             )}
           </div>
