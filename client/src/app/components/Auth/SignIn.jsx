@@ -2,7 +2,7 @@ import React, { useContext, useState } from 'react';
 import { AuthContext } from '@/app/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import { Bounce, toast } from 'react-toastify';
-
+import '@/app/style.css'
 export const SignIn = ({ setMode }) => {
   const [formData, setFormData] = useState({});
   const { Authdispatch, UserSignIn } = useContext(AuthContext);
@@ -78,15 +78,20 @@ export const SignIn = ({ setMode }) => {
 
   return (
     <div
-      className="d-flex justify-content-center align-items-center"
+      className="flex justify-center align-items-center"
       style={{ height: '100%' }}
     >
-      <div
-        className="card p-3 d-flex justify-content-center align-items-center"
-        style={{ backgroundColor: '#f2f2f2', width: '400px' }}
+    <div className='flex justify-items-center items-center mr-5'
+    style={{width:"600px",height:"48vh"}}>
+        <h1 className='text-slate-900 font-bold self-center' style={{fontSize:"40px"}}>"Ready to chat? Log in to pick up where you left off."</h1>
+    </div>
+
+    <div
+        className="bg-slate-200 rounded-lg flex flex-col items-center justify-items-center shadow-lg"
+        style={{width:"450px",height:"50vh"}}
       >
         <h5
-          className="d-flex justify-content-center align-items-center"
+          className="text-slate-900 text-2xl font-bold mt-6"
           style={{ fontFamily: 'sans-serif', fontWeight: '700' }}
         >
           Signin
@@ -95,7 +100,7 @@ export const SignIn = ({ setMode }) => {
           <div className="form-group mt-3 mb-3">
             <input
               type="email"
-              className="form-control"
+              className="w-full bg-white p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-black mt-2"
               placeholder="Enter Email"
               onChange={(e) =>
                 setFormData((prev) => ({ ...prev, email: e.target.value }))
@@ -104,6 +109,7 @@ export const SignIn = ({ setMode }) => {
                 borderRadius: '6px',
                 backgroundColor: '#e6e6e6',
                 width: '300px',
+                height:"45px"
               }}
             />
           </div>
@@ -111,7 +117,7 @@ export const SignIn = ({ setMode }) => {
           <div className="form-group mt-4">
             <input
               type="password"
-              className="form-control"
+              className="w-full bg-white p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-black mt-1"
               placeholder="Enter Password"
               onChange={(e) =>
                 setFormData((prev) => ({ ...prev, password: e.target.value }))
@@ -120,21 +126,22 @@ export const SignIn = ({ setMode }) => {
                 borderRadius: '6px',
                 backgroundColor: '#e6e6e6',
                 width: '300px',
+                height:"45px",
               }}
             />
           </div>
           <br />
           <button
             type="submit"
-            className="btn btn-outline-primary"
-            style={{ borderRadius: '10px', width: '160px',marginLeft:"60px" }}
+            className="bg-teal-950 w-40 h-12 text-white mt-2 rounded-sm hover:bg-teal-900"
+            style={{ borderRadius: '10px', width: '160px',marginLeft:"60px"}}
           >
             Signin!
           </button>
           <br />
         </form>
         <button
-          className="btn btn-link w-100 mt-2"
+          className="text-teal-900 mt-4 hover:underline"
           onClick={() => {
             setMode('signup');
           }}

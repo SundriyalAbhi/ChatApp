@@ -7,7 +7,7 @@ export const Main = () => {
 
   return (
     <>
-      <div className='' style={{ height: "100vh", backgroundColor: "rgba(0, 0, 0, 0.79)" }}>
+      <div className='' style={{ height: "100vh",  backgroundColor: "#f7f7f7"}}>
         
         {mode === "signin" && <SignIn setMode={setMode} />}
         {mode === "signup" && <SignUp setMode={setMode} />}
