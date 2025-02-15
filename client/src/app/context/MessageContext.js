@@ -35,6 +35,19 @@ async function GetMessage(authData,body) {
     }
 }
 
+async function UpdateMsgStatus(authData,body) {
+    try {
+        API.interceptors.request.use((req)=>{
+            req.headers.authorization = `bearer ${authData.token}`
+            return req
+        })
+        const responce = await API.put(`${baseURL}/message/UpdateMsgStatus`,body)
+        return responce?.status
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 function reducer(state,action){
     switch (action.type) {
         case "Provider_Data":
@@ -69,7 +82,7 @@ export const MessageProvider =({children})=>{
    const [state,reciverdispatch] = useReducer(reducer,reciverData)
    const [msgstate,msgdispatch] = useReducer(msgreducer,MessageData)
     return(
-        <MessageContext.Provider value={{SendMessage,GetMessage,reciverdispatch,reciverData:state,MessageData:msgstate,msgdispatch}}>
+        <MessageContext.Provider value={{SendMessage,GetMessage,reciverdispatch,reciverData:state,MessageData:msgstate,msgdispatch,UpdateMsgStatus}}>
             {children}
         </MessageContext.Provider>
     )

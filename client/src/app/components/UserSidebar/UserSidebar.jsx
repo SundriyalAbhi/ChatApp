@@ -78,12 +78,12 @@ export const UserSidebar = ({setShowchats}) => {
         width: "25%",
         height: "100vh",
         overflowY: "scroll",
-        backgroundColor: "rgba(0, 0, 0, 0.48)",
+        backgroundColor: "#0f111a",
         color: "white",
         scrollbarWidth: "none",
       }}
     >
-      <div className="d-flex justify-content-between" style={{ padding: "1rem",backgroundColor:"rgba(0, 0, 0, 0.69)" }}>
+      <div className="d-flex justify-content-between" style={{ padding: "1rem",backgroundColor:"#090e19" }}>
         <h2 style={{ color: "#FFFFFF" }}>Chats</h2>
         <img
               src={AuthData.ProfilePicture
@@ -109,13 +109,15 @@ export const UserSidebar = ({setShowchats}) => {
     }}><h1 style={{color:"white"}}>Loading ....</h1></div>:UserSidebarData.filteredUser?.map((user, id) => (
     <div
       key={id}
-      className="d-flex align-items-center p-3"
+      className="d-flex align-items-center p-3 mt-2"
       style={{
-        backgroundColor:hover==id?"rgba(77, 73, 73, 0.42)":"rgba(28, 27, 27, 0.59)",
-        borderRadius: "10px",
+        backgroundColor:hover==id?"#0f172a":"#0b101d",
+        // borderRadius: "10px",
+        boxShadow:hover==id?"0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)":"none",
+        border:hover==id?"3px solid black":"none",
         cursor: "pointer",
         marginBottom: "10px",
-        width: "360px",
+        width: "363px",
       }}
       onClick={() => ReciverDataHandler(AuthData, user,id)}
     >
