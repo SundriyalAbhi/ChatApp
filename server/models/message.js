@@ -19,6 +19,10 @@ const MessageSchema = mongoose.Schema({
 
     image:{
         type:String
+    },
+    MsgStatus:{
+        type:String,
+        default:"Sent"
     }
 
 },

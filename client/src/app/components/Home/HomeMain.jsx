@@ -22,7 +22,9 @@ export const HomeMain = () => {
 
     async function MsgStatus(AuthData,body) {
         try {
-          const status = await UpdateMsgStatus(AuthData,body)
+          if(AuthData.token!==""){
+            const status = await UpdateMsgStatus(AuthData,body)
+          }
           
         } catch (error) {
           console.log(error);
@@ -30,7 +32,7 @@ export const HomeMain = () => {
       }
       
       useEffect(()=>{
-          MsgStatus(AuthData,{id:AuthData.userId,status:"Received"})
+          MsgStatus(AuthData,{sendby:AuthData.userId,status:"Received"})
       },[])
 
   return (

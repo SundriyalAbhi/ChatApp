@@ -2,6 +2,8 @@ const User = require("../models/user");
 
 exports.getUserForSidebar = async (req, res) => {
     try {
+        console.log(req.userId,"ll");
+        
         const loggedInUserId = req.userId;
         const filteredUser = await User.find({ _id: { $ne: loggedInUserId } });
         res.status(200).send({ filteredUser, msg: "User For Sidebar" });

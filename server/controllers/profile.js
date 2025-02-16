@@ -24,8 +24,6 @@ exports.updateprofile= async (req,res)=>{
   try {
     const user = await User.findByIdAndUpdate(req.params.id,{username:req.body.username,email:req.body.email,
     ProfilePicture:req.body.ProfilePicture})
-    console.log(user);
-    
     res.send(user)
   } catch (error) {
     console.log(error);
