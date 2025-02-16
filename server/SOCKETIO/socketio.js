@@ -10,7 +10,7 @@ const server = http.createServer(app);
 const io = new Server(server, {
     cors: {
         origin:process.env.CORS_PORT||"http://localhost:3000",
-        methods: ["GET", "POST"],
+        methods: ["GET", "POST","PUT"],
         credentials: true,
       },
       pingTimeout: 60000,

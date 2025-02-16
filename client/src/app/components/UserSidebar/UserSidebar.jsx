@@ -6,18 +6,19 @@ import { useRouter } from "next/navigation";
 import React, { useContext, useEffect, useState } from "react";
 
 export const UserSidebar = ({setShowchats}) => {
-  const { getUserForSidebar, AuthData } = useContext(AuthContext);
-  const { Sidebardispatch, UserSidebarData } = useContext(SidebarContext);
-  const { reciverdispatch, msgdispatch, GetMessage } =
+  const { AuthData } = useContext(AuthContext);
+  const { Sidebardispatch, UserSidebarData,getUserForSidebar } = useContext(SidebarContext);
+  const { reciverdispatch, msgdispatch, GetMessage,MessageData } =
     useContext(MessageContext);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
   const { socket, onlineUsers } = useSocket();
   const [hover,Sethover] = useState()
   const router = useRouter()
-
+  
   async function UserForSidebar() {
     try {
-      const data = await getUserForSidebar(AuthData);
+      if(AuthData.token!==""){
+        const data = await getUserForSidebar(AuthData);
       if (data) {
         Sidebardispatch({
           type: "Siderbar_Data",
@@ -25,6 +26,7 @@ export const UserSidebar = ({setShowchats}) => {
         });
       }
       setIsDataLoaded(true);
+      }
     } catch (error) {
       console.log(error);
     }
@@ -89,7 +91,7 @@ export const UserSidebar = ({setShowchats}) => {
               src={AuthData.ProfilePicture
                 || "https://via.placeholder.com/30"}
               alt="Profile"
-              className="rounded-circle w-12 h-14"
+              className="rounded-circle w-12 h-12"
               style={{ marginRight: "1rem",cursor:"pointer" }}
               onClick={()=>{
                 router.push("/pages/Profile")
@@ -122,7 +124,7 @@ export const UserSidebar = ({setShowchats}) => {
         <img
           src={user.ProfilePicture || "https://via.placeholder.com/30"}
           alt="Profile"
-          className="rounded-circle w-12 h-14"
+          className="rounded-circle w-12 h-12"
           style={{ marginRight: "1rem" }}
         />
         {onlineUsers.includes(user?._id) && (
@@ -139,6 +141,7 @@ export const UserSidebar = ({setShowchats}) => {
       </div>
 
       <h4 className="text-white text-xl font-bold">{user.username}</h4>
+      {/* <p>{MessageData.messages}</p> */}
     </div>
   ))}
 </div>

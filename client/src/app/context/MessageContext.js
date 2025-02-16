@@ -11,6 +11,7 @@ export const MessageContext = createContext()
 
 async function SendMessage(authData,body) {
     try {
+        API.interceptors.request.clear();
         API.interceptors.request.use((req)=>{
             req.headers.authorization = `bearer ${authData.token}`
             return req
@@ -24,6 +25,7 @@ async function SendMessage(authData,body) {
 
 async function GetMessage(authData,body) {
     try {
+        API.interceptors.request.clear();
         API.interceptors.request.use((req)=>{
             req.headers.authorization = `bearer ${authData.token}`
             return req
@@ -37,6 +39,7 @@ async function GetMessage(authData,body) {
 
 async function UpdateMsgStatus(authData,body) {
     try {
+        API.interceptors.request.clear();
         API.interceptors.request.use((req)=>{
             req.headers.authorization = `bearer ${authData.token}`
             return req

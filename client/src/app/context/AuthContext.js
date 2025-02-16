@@ -41,18 +41,6 @@ async function UserSignIn(body) {
     }
 }
 
-async function getUserForSidebar(authData) {
-    try {
-        API.interceptors.request.use((req)=>{
-            req.headers.authorization = `bearer ${authData.token}`
-            return req
-        })
-        const responce = await API.get(`${baseURL}/auth/getUsers`)
-        return responce?.data
-    } catch (error) {
-        console.log(error);
-    }
-}
 
 async function getprofile(authData) {
     try {
@@ -74,8 +62,6 @@ async function deleteaccount(authData) {
 
 async function profileupdate(authData,body) {
     try {
-        console.log(body);
-        
         const responce = await API.put(`${baseURL}/profile/updateprofile/${authData.userId}`,body)
         return responce?.status
     } catch (error) {
@@ -113,7 +99,7 @@ export const AuthContext = createContext()
 export const AuthProvider = ({children})=>{
     const [state,Authdispatch] = useReducer(reducer,initialState)
     return(
-        <AuthContext.Provider value={{AuthData:state,Authdispatch,UserSignUp,UserSignIn,getprofile,deleteaccount,profileupdate,getUserForSidebar}}>
+        <AuthContext.Provider value={{AuthData:state,Authdispatch,UserSignUp,UserSignIn,getprofile,deleteaccount,profileupdate}}>
             {children}
         </AuthContext.Provider>
 

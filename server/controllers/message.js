@@ -27,7 +27,7 @@ exports.getMessages = async(req,res)=>{
 
 exports.sendMessage = async(req,res)=>{
     try {
-        const {text,image} = req.body
+        const {text,image,MsgStatus} = req.body
         const {id:reciverId} = req.params
         const senderId = req.userId
         const reciverName = await User.findOne({_id:reciverId})
@@ -35,7 +35,8 @@ exports.sendMessage = async(req,res)=>{
             text,
             image,
             reciverId,
-            senderId
+            senderId,
+            MsgStatus
         })
 
         await NewMessage.save()
@@ -50,3 +51,38 @@ exports.sendMessage = async(req,res)=>{
         res.status(500).send({error:"Internal server error"})
     }
 }
+
+exports.MessageStatus = async (req, res) => {
+    try {
+        const { sendby, status,reciveby } = req.body;
+
+        console.log("Request Body:", req.body);
+        
+        const messages = await Message.find({ senderId: sendby });
+        // console.log("Matching Messages:", messages);
+
+        // if (messages.length === 0) {
+        //     return res.status(404).send({ error: "No messages found for this ID with status 'Sent'" });
+        // }
+
+       if(status=="Received"){
+        await Message.updateMany(
+            { reciverId: sendby, MsgStatus: "Sent" },
+            { $set: { MsgStatus: "Received" } }
+        );
+       }
+
+        // Update from "Received" to "seen"
+       if(status=="seen"){
+        await Message.updateMany(
+            { senderId: sendby,reciverId:reciveby, MsgStatus: "Received" },
+            { $set: { MsgStatus: "seen" } }
+        );
+       }
+       const updatestatus =  await Message.find({ senderId: sendby });
+        res.send({ updatestatus, msg: "Status Updated" });
+    } catch (error) {
+        console.error("Error updating status:", error);
+        res.status(500).send({ error: "Failed to update message status" });
+    }
+};
