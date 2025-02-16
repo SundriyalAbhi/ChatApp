@@ -1,16 +1,18 @@
 import React from 'react'
-import Skeleton from 'react-loading-skeleton'
+import LoadingIcons from 'react-loading-icons'
 import 'react-loading-skeleton/dist/skeleton.css'
 
 export const Loading = () => {
   return (
-    <div className="d-flex justify-content-center  align-items-center"
+    <div className="d-flex flex-col justify-content-center  align-items-center"
     style={{
       flex: 1,
       overflowY: "auto",
       padding: "1rem",
       backgroundColor:"transparent",
       scrollbarWidth:"none"
-    }}><h1 className='text-gray-600 text-xl font-bold' style={{fontSize:"50px"}}>Loading ....</h1></div>
+    }}>
+      <LoadingIcons.TailSpin />
+      <h1 className='text-gray-600 text-xl font-bold' style={{fontSize:"30px"}}>Loading ....</h1></div>
   )
 }
