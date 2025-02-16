@@ -4,6 +4,8 @@ import { SidebarContext } from "@/app/context/SidebarContext";
 import { useSocket } from "@/Utils/Socket";
 import { useRouter } from "next/navigation";
 import React, { useContext, useEffect, useState } from "react";
+import { Loading } from "../Chat/Loading";
+import '@/app/style.css';
 
 export const UserSidebar = ({setShowchats}) => {
   const { AuthData } = useContext(AuthContext);
@@ -86,7 +88,7 @@ export const UserSidebar = ({setShowchats}) => {
       }}
     >
       <div className="d-flex justify-content-between" style={{ padding: "1rem",backgroundColor:"#090e19" }}>
-        <h2 className="text-white font-medium" style={{ color: "#FFFFFF" ,fontSize:"40px" }}>Chats</h2>
+        <h2 className="text-white font-medium" style={{ color: "#FFFFFF" ,fontSize:"35px" }}>Chats</h2>
         <img
               src={AuthData.ProfilePicture
                 || "https://via.placeholder.com/30"}
@@ -106,20 +108,15 @@ export const UserSidebar = ({setShowchats}) => {
       overflowY: "auto",
       padding: "1rem",
       backgroundColor:"transparent"
-    }}><h1 className="text-white text-xl font-bold">Loading ....</h1></div>:UserSidebarData.filteredUser?.map((user, id) => (
-    <div
+    }}><Loading/></div>:UserSidebarData.filteredUser?.map((user, id) => (
+      <div
       key={id}
-      className="d-flex align-items-center p-3 mt-2"
-      style={{
-        backgroundColor:hover==id?"#0f172a":"#0b101d",
-        boxShadow:hover==id?"0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19)":"none",
-        border:hover==id?"3px solid black":"none",
-        cursor: "pointer",
-        marginBottom: "10px",
-        width: "363px",
-      }}
-      onClick={() => ReciverDataHandler(AuthData, user,id)}
+      className={`d-flex align-items-center p-3 mt-2 cursor-pointer w-[363px] mb-2 rounded-md
+        ${hover === id ? 'bg-gray-800 shadow-lg border-2 border-black' : 'bg'} 
+        hover:bg-gray-800 transition duration-300`}
+      onClick={() => ReciverDataHandler(AuthData, user, id)}
     >
+    
       <div className="position-relative">
         <img
           src={user.ProfilePicture || "https://via.placeholder.com/30"}
