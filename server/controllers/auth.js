@@ -39,3 +39,21 @@ exports.signin = async(req,res)=>{
         console.log(error);
     }
 }
+
+exports.findAccount = async(req,res)=>{
+    try {
+        console.log(req.params.email);
+        
+        const account = await User.findOne({email:req.params.email})
+        // console.log(account);
+        
+        if(account){
+            res.send({email:account.email})
+        }
+        else{
+            res.send("User Not Found")
+        }
+    } catch (error) {
+      console.log(error); 
+    }
+}
