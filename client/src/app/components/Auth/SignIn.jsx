@@ -130,10 +130,18 @@ export const SignIn = ({ setMode }) => {
               }}
             />
           </div>
+          <button
+          className="text-red-500 mt-1 grid justify-self-end hover:underline"
+          onClick={() => {
+            setMode('ForgotPass');
+          }}
+        >
+          Forgot Password
+        </button>
           <br />
           <button
             type="submit"
-            className="bg-teal-950 w-40 h-12 text-white mt-2 rounded-sm hover:bg-teal-900"
+            className="bg-teal-950 w-40 h-12 text-white mt-1 rounded-sm hover:bg-teal-900"
             style={{ borderRadius: '10px', width: '160px',marginLeft:"60px"}}
           >
             Signin!

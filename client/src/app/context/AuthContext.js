@@ -24,8 +24,8 @@ const { createContext, useReducer } = require("react")
 
 async function UserSignUp(body) {
     try {
-        const response= await API.post(`${baseURL}/auth/signup`,body)
-        return response?.status
+        const responce= await API.post(`${baseURL}/auth/signup`,body)
+        return responce?.status
     } catch (error) {
         console.log(error);
     }
@@ -33,11 +33,11 @@ async function UserSignUp(body) {
 
 async function UserSignIn(body) {
     try {
-        const response= await API.post(`${baseURL}/auth/signin`,body)
-        return { status: response?.status, data: response?.data}
+        const responce= await API.post(`${baseURL}/auth/signin`,body)
+        return { status: responce?.status, data: responce?.data}
     } catch (error) {
         console.log(error);
-        return error?.response?.status
+        return error?.responce?.status
     }
 }
 
@@ -46,6 +46,46 @@ async function getprofile(authData) {
     try {
         const responce = await API.get(`${baseURL}/profile/getprofile/${authData.userId}`)
         return responce?.data
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+async function findAccount(body) {
+    try {
+        const responce= await API.get(`${baseURL}/auth/FindAccount/${body.email}`)
+        return responce?.data
+    } catch (error) {
+        console.log(error);
+        return error?.responce?.status
+    }
+}
+
+
+async function SENDOTP(body) {
+    try {
+        const responce= await API.post(`${baseURL}/otp/sentOTP`,body)
+        return responce?.data
+    } catch (error) {
+        console.log(error);
+        return error?.responce?.status
+    }
+}
+
+async function VERIFYOTP(body) {
+    try {
+        const responce= await API.post(`${baseURL}/otp/verifyOTP`,body)
+        return responce?.data
+    } catch (error) {
+        console.log(error);
+        return error?.responce?.status
+    }
+}
+
+async function PasswordUpdate(body) {
+    try {
+        const responce = await API.put(`${baseURL}/profile/updatepassword/`,body)
+        return responce?.status
     } catch (error) {
         console.log(error);
     }
@@ -99,7 +139,7 @@ export const AuthContext = createContext()
 export const AuthProvider = ({children})=>{
     const [state,Authdispatch] = useReducer(reducer,initialState)
     return(
-        <AuthContext.Provider value={{AuthData:state,Authdispatch,UserSignUp,UserSignIn,getprofile,deleteaccount,profileupdate}}>
+        <AuthContext.Provider value={{AuthData:state,Authdispatch,UserSignUp,UserSignIn,getprofile,deleteaccount,profileupdate,findAccount,SENDOTP,VERIFYOTP,PasswordUpdate}}>
             {children}
         </AuthContext.Provider>
 
