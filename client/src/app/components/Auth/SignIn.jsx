@@ -13,8 +13,7 @@ export const SignIn = ({ setMode }) => {
     try {
       if (formData?.email && formData?.password) {
         const logindata = await UserSignIn(formData);
-
-        if (logindata === 404) {
+        if (logindata.status === 404) {
           toast.error('User does not exist', {
             position: 'top-center',
             autoClose: 5000,
@@ -26,7 +25,7 @@ export const SignIn = ({ setMode }) => {
             theme: 'light',
             transition: Bounce,
           });
-        } else if (logindata === 401) {
+        } else if (logindata.status === 401) {
           toast.error('Wrong password', {
             position: 'top-center',
             autoClose: 5000,

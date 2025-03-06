@@ -37,7 +37,7 @@ async function UserSignIn(body) {
         return { status: responce?.status, data: responce?.data}
     } catch (error) {
         console.log(error);
-        return error?.responce?.status
+        return { status: error?.status}
     }
 }
 
