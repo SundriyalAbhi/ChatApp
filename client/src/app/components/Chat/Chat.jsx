@@ -6,7 +6,8 @@ import { Loading } from "./Loading";
 import { Bounce, toast } from "react-toastify";
 import "@/app/components/Css/style.css";
 import { IoSendOutline } from "react-icons/io5";
-import '@/app/style.css';
+import "@/app/style.css";
+import EmojiPicker from "emoji-picker-react";
 
 export const Chat = () => {
   const [connected, Setconnected] = useState(false);
@@ -22,25 +23,26 @@ export const Chat = () => {
   const { AuthData } = useContext(AuthContext);
   const { socket, onlineUsers } = useSocket();
   const [chosenEmoji, setChosenEmoji] = useState(false);
+  const [ShowImage, SetShowImage] = useState(false);
   const isUserOnline = onlineUsers.includes(reciverData?._id);
   const reciverIdRef = useRef(reciverData._id);
   // console.log(MessageData.messages);
 
   async function SendMessageHandler() {
     try {
-      if(Data.text !== ""){
+      if (Data.text !== "" && Data.image !== "") {
         const reciverstatus = onlineUsers.includes(reciverIdRef.current);
-      if (reciverstatus) {
-        Data.MsgStatus = "Received";
-      }
-      const data = await SendMessage(AuthData, Data);
-      msgdispatch({
-        type: "Get_Socket_Message",
-        payload: data.NewMessage,
-      });
-      Data.text = "";
-      }else{
-        alert("Message Field is empty")
+        if (reciverstatus) {
+          Data.MsgStatus = "Received";
+        }
+        const data = await SendMessage(AuthData, Data);
+        msgdispatch({
+          type: "Get_Socket_Message",
+          payload: data.NewMessage,
+        });
+        Data.text = "";
+      } else {
+        alert("Message Field is empty");
       }
     } catch (error) {
       console.log(error);
@@ -77,7 +79,11 @@ export const Chat = () => {
         });
       }
     }, 200);
-    MsgStatus(AuthData, { sendby: AuthData.userId, status: "seen",reciveby:reciverIdRef.current });
+    MsgStatus(AuthData, {
+      sendby: AuthData.userId,
+      status: "seen",
+      reciveby: reciverIdRef.current,
+    });
   }, [MessageData]);
 
   useEffect(() => {
@@ -167,8 +173,7 @@ export const Chat = () => {
                 style={{ color: "white" }}
               >
                 {reciverData?.username}
-                <span className="text-white text-sm font-normal"
-                >
+                <span className="text-white text-sm font-normal">
                   {isUserOnline == true ? "Online" : "Offline"}
                 </span>
               </h4>
@@ -222,7 +227,7 @@ export const Chat = () => {
                       >
                         <p
                           style={{
-                            twidth: "80px",
+                            width: "80px",
                             backgroundColor: "rgba(0, 0, 0, 0.28)",
                             borderRadius: "4px",
                             padding: "10px 10px 8px",
@@ -240,6 +245,7 @@ export const Chat = () => {
                         </p>
                       </div>
                     )}
+
                     <div
                       className={`d-flex ${
                         ele.senderId === reciverData._id
@@ -259,8 +265,9 @@ export const Chat = () => {
                         className="rounded-circle w-12 h-12"
                         style={{ marginRight: "1rem" }}
                       />
+
                       <div
-                        className={`flex flex-col items-start`}
+                        className="flex flex-col items-start"
                         style={{
                           color: "white",
                           padding: "10px 10px 0px",
@@ -279,15 +286,31 @@ export const Chat = () => {
                               : "#5f9fe0",
                         }}
                       >
-                        <p
-                          style={{
-                            fontSize: "18px",
-                            margin: 0,
-                            lineHeight: "1.5",
-                          }}
-                        >
-                          {ele.text}
-                        </p>
+                        {ele.image && (
+                          <img
+                            src={ele.image}
+                            alt="Sent"
+                            className="rounded"
+                            style={{
+                              maxWidth: "300px",
+                              borderRadius: "8px",
+                              marginBottom: "5px",
+                            }}
+                          />
+                        )}
+
+                        {ele.text && (
+                          <p
+                            style={{
+                              fontSize: "18px",
+                              margin: 0,
+                              lineHeight: "1.5",
+                            }}
+                          >
+                            {ele.text}
+                          </p>
+                        )}
+
                         <div className="flex self-end">
                           <span
                             className="ms-5 text-muted"
@@ -307,25 +330,25 @@ export const Chat = () => {
                           </span>
                           <span className="ms-2">
                             {ele.senderId !== reciverData._id ? (
-                              ele.MsgStatus == "Received" ? (
+                              ele.MsgStatus === "Received" ? (
                                 <svg
                                   xmlns="http://www.w3.org/2000/svg"
                                   width="16"
                                   height="16"
                                   fill="currentColor"
-                                  class="bi bi-check2-all"
+                                  className="bi bi-check2-all"
                                   viewBox="0 0 16 16"
                                 >
                                   <path d="M12.354 4.354a.5.5 0 0 0-.708-.708L5 10.293 1.854 7.146a.5.5 0 1 0-.708.708l3.5 3.5a.5.5 0 0 0 .708 0zm-4.208 7-.896-.897.707-.707.543.543 6.646-6.647a.5.5 0 0 1 .708.708l-7 7a.5.5 0 0 1-.708 0" />
                                   <path d="m5.354 7.146.896.897-.707.707-.897-.896a.5.5 0 1 1 .708-.708" />
                                 </svg>
-                              ) : ele.MsgStatus == "seen" ? (
+                              ) : ele.MsgStatus === "seen" ? (
                                 <svg
                                   xmlns="http://www.w3.org/2000/svg"
                                   width="16"
                                   height="16"
                                   fill="blue"
-                                  class="bi bi-check2-all"
+                                  className="bi bi-check2-all"
                                   viewBox="0 0 16 16"
                                 >
                                   <path d="M12.354 4.354a.5.5 0 0 0-.708-.708L5 10.293 1.854 7.146a.5.5 0 1 0-.708.708l3.5 3.5a.5.5 0 0 0 .708 0zm-4.208 7-.896-.897.707-.707.543.543 6.646-6.647a.5.5 0 0 1 .708.708l-7 7a.5.5 0 0 1-.708 0" />
@@ -337,7 +360,7 @@ export const Chat = () => {
                                   width="16"
                                   height="16"
                                   fill="currentColor"
-                                  class="bi bi-check-lg"
+                                  className="bi bi-check-lg"
                                   viewBox="0 0 16 16"
                                 >
                                   <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z" />
@@ -354,17 +377,7 @@ export const Chat = () => {
                 );
               })
             ) : (
-              <div
-                className="d-flex justify-content-center  align-items-center"
-                style={{
-                  flex: 1,
-                  overflowY: "auto",
-                  padding: "1rem",
-                  backgroundColor: "transparent",
-                }}
-              >
-                <h1 className="text-gray-700 font-medium" style={{fontSize:"50px"}}>{`Start Chating With ${reciverData?.username}`}</h1>
-              </div>
+              <h1 className="text-gray-700 font-medium text-center">{`Start Chatting With ${reciverData?.username}`}</h1>
             )}
           </div>
         }
@@ -377,11 +390,11 @@ export const Chat = () => {
             backgroundColor: "#1F1F1F",
           }}
         >
-          {chosenEmoji && (
+          {/* {chosenEmoji && (
             <div
               style={{ position: "absolute", bottom: "70px", zIndex: "1000" }}
             >
-              {/* <Picker onEmojiClick={onEmojiClick} /> */}
+              <EmojiPicker />
               <button
                 style={{
                   marginTop: "10px",
@@ -399,36 +412,151 @@ export const Chat = () => {
                 Close
               </button>
             </div>
-          )}
+          )} */}
 
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            fill="white"
-            className="bi bi-emoji-smile"
-            viewBox="0 0 16 16"
-            style={{ cursor: "pointer" }}
-            onClick={() => {
-              setChosenEmoji(true);
+          <div className=" cursor-pointer w-10 h-11 d-flex align-items-center justify-content-center rounded-sm  hover:bg-black">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              fill="white"
+              className="bi bi-emoji-smile"
+              viewBox="0 0 16 16"
+              style={{ cursor: "pointer" }}
+              onClick={() => {
+                setChosenEmoji(true);
+              }}
+            >
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+              <path d="M4.285 9.567a.5.5 0 0 1 .683.183A3.5 3.5 0 0 0 8 11.5a3.5 3.5 0 0 0 3.032-1.75.5.5 0 1 1 .866.5A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1-3.898-2.25.5.5 0 0 1 .183-.683M7 6.5C7 7.328 6.552 8 6 8s-1-.672-1-1.5S5.448 5 6 5s1 .672 1 1.5m4 0c0 .828-.448 1.5-1 1.5s-1-.672-1-1.5S9.448 5 10 5s1 .672 1 1.5" />
+            </svg>
+          </div>
+          <div className=" cursor-pointer w-10 h-11 d-flex align-items-center justify-content-center rounded-sm  hover:bg-black">
+            <label for="file-upload" className="custom-file-upload">
+              <svg
+              style={{cursor:"pointer"}}
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="18"
+                fill="white"
+                className="bi bi-paperclip"
+                viewBox="0 0 16 16"
+              >
+                <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z" />
+              </svg>
+            </label>
+          </div>
+          <input
+            id="file-upload"
+            type="file"
+            className="hidden"
+            onChange={(e) => {
+              if (e.target.files.length > 0) {
+                const fileReader = new FileReader();
+                fileReader.onload = (event) =>
+                  SetData((prev) => ({ ...prev, image: event.target.result }));
+                fileReader.readAsDataURL(e.target.files[0]);
+                SetShowImage(true);
+              }
             }}
-          >
-            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
-            <path d="M4.285 9.567a.5.5 0 0 1 .683.183A3.5 3.5 0 0 0 8 11.5a3.5 3.5 0 0 0 3.032-1.75.5.5 0 1 1 .866.5A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1-3.898-2.25.5.5 0 0 1 .183-.683M7 6.5C7 7.328 6.552 8 6 8s-1-.672-1-1.5S5.448 5 6 5s1 .672 1 1.5m4 0c0 .828-.448 1.5-1 1.5s-1-.672-1-1.5S9.448 5 10 5s1 .672 1 1.5" />
-          </svg>
-          <label for="file-upload" class="custom-file-upload">
-  <svg className="cursor-pointer" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="white" class="bi bi-paperclip" viewBox="0 0 16 16">
-    <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/>
-  </svg>
-</label>
-<input id="file-upload" type="file" className="hidden"/>
+          />
+          {ShowImage && (
+             <div
+             style={{
+               position: "absolute",
+               bottom: "60px",
+               left: "35%",
+               transform: "translateX(-50%)",
+               backgroundColor: "#202c33",
+               padding: "10px",
+               borderRadius: "10px",
+               display: "flex",
+               flexDirection: "column",
+               alignItems: "center",
+               boxShadow: "0 4px 10px rgba(0, 0, 0, 0.3)",
+             }}
+           >
+             <img
+               src={Data.image}
+               alt="Sent"
+               style={{
+                 maxWidth: "250px",
+                 borderRadius: "8px",
+               }}
+             />
+              <textarea
+            className="bg-neutral-800 mt-2 hover:bg-neutral-700"
+            value={Data.text}
+            placeholder="Caption (Optional)"
+            style={{
+              width: "100%",
+              height: "40px",
+              paddingLeft: "20px",
+              paddingTop: "8px",
+              color: "white",
+              scrollbarWidth: "none",
+              border: "none",
+              outline: "none",
+            }}
+            onChange={(e) => {
+              SetData((prev) => ({ ...prev, text: e.target.value }));
+            }}
+          ></textarea>
+             <div style={{ display: "flex", justifyContent: "space-between", width: "100%", marginTop: "5px" }}>
+               <button
+                 style={{
+                   padding: "6px 12px",
+                   backgroundColor: "#ff3b30",
+                   color: "white",
+                   border: "none",
+                   cursor: "pointer",
+                   borderRadius: "5px",
+                   display: "flex",
+                   alignItems: "center",
+                   gap: "5px",
+                 }}
+                 onClick={() => {
+                   SetData((prev) => ({ ...prev, image: "" }));
+                   SetShowImage(false);
+                 }}
+               >
+                  Cancel
+               </button>
+               <IoSendOutline
+            className="d-flex justify-content-center align-items-center"
+            style={{
+              color: "white",
+              fontSize: "24px",
+              cursor: "pointer",
+              width: "50px",
+              height: "35px",
+              borderRadius: "8px",
+              transition: "background-color 0.3s, transform 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "rgba(0, 0, 0, 0.65)";
+              e.currentTarget.style.transform = "scale(1.1)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "transparent";
+              e.currentTarget.style.transform = "scale(1)";
+            }}
+            onClick={()=>{
+              SendMessageHandler()
+              SetShowImage(false)
+            }}
+          />
+             </div>
+           </div>
+          )}
           <textarea
+            className="bg-neutral-800 hover:bg-neutral-700"
             value={Data.text}
             placeholder="Type a message"
             style={{
               width: "80%",
               height: "40px",
-              backgroundColor: "#1F1F1F",
+              // backgroundColor: "#1F1F1F",
               paddingLeft: "20px",
               paddingTop: "8px",
               color: "white",
