@@ -377,7 +377,7 @@ export const Chat = () => {
                 );
               })
             ) : (
-              <h1 className="text-gray-700 font-medium text-center">{`Start Chatting With ${reciverData?.username}`}</h1>
+              <h1 className="text-gray-700 font-medium text-center text-4xl">{`Start Chatting With ${reciverData?.username}`}</h1>
             )}
           </div>
         }
