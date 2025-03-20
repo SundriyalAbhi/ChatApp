@@ -9,10 +9,11 @@ import '@/app/style.css';
 
 export const UserSidebar = ({setShowchats}) => {
   const { AuthData } = useContext(AuthContext);
-  const { Sidebardispatch, UserSidebarData,getUserForSidebar } = useContext(SidebarContext);
-  const { reciverdispatch, msgdispatch, GetMessage,MessageData } =
+  const { Sidebardispatch, UserSidebarData,getUserForSidebar,SearchedUserForSidebar } = useContext(SidebarContext);
+  const { reciverdispatch, msgdispatch, GetMessage,MessageData, } =
     useContext(MessageContext);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
+  const [SearchData,SetSearchData] = useState({searchD:''})
   const { socket, onlineUsers } = useSocket();
   const [hover,Sethover] = useState()
   const router = useRouter()
@@ -69,10 +70,35 @@ export const UserSidebar = ({setShowchats}) => {
     }
   }
 
-  useEffect(() => {
-    UserForSidebar();
-  }, []);
+ async function SearchUser(authdata,body) {
+  try {
+    const data = await SearchedUserForSidebar(authdata,body)
+    Sidebardispatch({
+      type: "Siderbar_Data",
+      payload: data,
+    });
+  } catch (error) {
+    console.log(error);
+  }
+ }
 
+ useEffect(() => {
+  if (SearchData.searchD.trim() !== "") {
+    const handler=setTimeout(() => {
+      SearchUser(AuthData, SearchData);
+    }, 500);
+
+    return () => {
+      clearTimeout(handler); 
+    };
+  } else {
+    UserForSidebar(); 
+  }
+}, [SearchData]);
+
+useEffect(() => {
+  UserForSidebar();
+}, []);
 
 
   return (
@@ -87,8 +113,8 @@ export const UserSidebar = ({setShowchats}) => {
         scrollbarWidth: "none",
       }}
     >
-      <div className="d-flex justify-content-between" style={{ padding: "1rem",backgroundColor:"#090e19" }}>
-        <h2 className="text-white font-medium" style={{ color: "#FFFFFF" ,fontSize:"35px" }}>Chats</h2>
+      <div className="flex flex-col justify-content-between" style={{ padding: "1rem",backgroundColor:"#090e19" }}>
+        <div className="flex justify-content-between"><h2 className="text-white font-medium" style={{ color: "#FFFFFF" ,fontSize:"35px" }}>Chats</h2>
         <img
               src={AuthData.ProfilePicture
                 || "https://via.placeholder.com/30"}
@@ -98,7 +124,17 @@ export const UserSidebar = ({setShowchats}) => {
               onClick={()=>{
                 router.push("/pages/Profile")
               }}
-            />
+            /></div>
+
+            <div>
+            <input
+            className="mt-2 w-full p-2 rounded-md text-white border-none focus:outline-white"
+            type="text"
+            placeholder="Search users..."
+            onChange={(e) => SetSearchData({ searchD: e.target.value })}
+            style={{backgroundColor:"black",caretColor:"white"}}
+          />
+            </div>
       </div>
 
       <div>
@@ -108,7 +144,7 @@ export const UserSidebar = ({setShowchats}) => {
       overflowY: "auto",
       padding: "1rem",
       backgroundColor:"transparent"
-    }}><Loading/></div>:UserSidebarData.filteredUser?.map((user, id) => (
+    }}><Loading/></div>:(UserSidebarData.filteredUser||UserSidebarData.SearchedUser.length>0)?(UserSidebarData.filteredUser||UserSidebarData.SearchedUser)?.map((user, id) => (
       <div
       key={id}
       className={`d-flex align-items-center p-3 mt-2 cursor-pointer w-[363px] mb-2 rounded-md
@@ -140,7 +176,7 @@ export const UserSidebar = ({setShowchats}) => {
       <h4 className="text-white text-xl font-bold">{user.username}</h4>
       {/* <p>{MessageData.messages}</p> */}
     </div>
-  ))}
+  )): <p className="text-white text-center mt-4">No users found</p>}
 </div>
     </div>
   );

@@ -21,6 +21,23 @@ async function getUserForSidebar(authData) {
     }
 }
 
+async function SearchedUserForSidebar(authData,body) {
+    try {
+        API.interceptors.request.clear()
+        API.interceptors.request.use((req)=>{
+            req.headers.authorization = `bearer ${authData.token}`
+            return req
+        })
+
+        const responce = await API.get(`${baseURL}/search/searchuser`,{
+            params:{username:body.searchD}
+        })
+        return responce?.data
+    } catch (error) {
+        console.log(error);
+    }
+}
+
 function reducer(state,action){
     switch (action.type) {
         case "Siderbar_Data":
@@ -35,7 +52,7 @@ export const SiderbarProvider = ({children})=>{
     const [state,Sidebardispatch] = useReducer(reducer,SidebarData)
 
     return(
-        <SidebarContext.Provider value={{UserSidebarData:state,Sidebardispatch,getUserForSidebar}}>
+        <SidebarContext.Provider value={{UserSidebarData:state,Sidebardispatch,getUserForSidebar,SearchedUserForSidebar}}>
             {children}
         </SidebarContext.Provider>
     )

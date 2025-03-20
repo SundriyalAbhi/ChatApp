@@ -70,9 +70,6 @@ exports.sendMessage = async (req, res) => {
 exports.MessageStatus = async (req, res) => {
     try {
         const { sendby, status, reciveby } = req.body;
-
-        console.log("Request Body:", req.body);
-
         const messages = await Message.find({ senderId: sendby });
 
 
