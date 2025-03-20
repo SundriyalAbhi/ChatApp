@@ -27,12 +27,10 @@ const users = {};
 
 
 io.on("connection", (socket) => {
-  console.log("a user connected", socket.id);
   const userId = socket.handshake.query.userId;
   
   if (userId) {
     users[userId] = socket.id;
-    console.log("Hello ", users);
   }
 
   io.emit("getOnlineUsers", Object.keys(users));

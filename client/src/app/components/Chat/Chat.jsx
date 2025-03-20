@@ -29,6 +29,8 @@ export const Chat = () => {
   // console.log(MessageData.messages);
 
   async function SendMessageHandler() {
+    console.log(Data);
+    
     try {
       if (Data.text !== "" && Data.image !== "") {
         const reciverstatus = onlineUsers.includes(reciverIdRef.current);
@@ -500,6 +502,7 @@ export const Chat = () => {
             }}
             onChange={(e) => {
               SetData((prev) => ({ ...prev, text: e.target.value }));
+              
             }}
           ></textarea>
              <div style={{ display: "flex", justifyContent: "space-between", width: "100%", marginTop: "5px" }}>
