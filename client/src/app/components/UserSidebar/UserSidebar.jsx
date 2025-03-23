@@ -86,7 +86,7 @@ export const UserSidebar = ({setShowchats}) => {
   if (SearchData.searchD.trim() !== "") {
     const handler=setTimeout(() => {
       SearchUser(AuthData, SearchData);
-    }, 500);
+    }, 300);
 
     return () => {
       clearTimeout(handler); 
