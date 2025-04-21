@@ -16,8 +16,8 @@ async function SendMessage(authData,body) {
             req.headers.authorization = `bearer ${authData.token}`
             return req
         })
-        const responce = await API.post(`${baseURL}/message/SendMessage/${body.reciverId}`,body)
-    return responce?.data
+        const response = await API.post(`${baseURL}/message/SendMessage/${body.reciverId}`,body)
+    return response?.data
     } catch (error) {
         console.log(error);
     }
@@ -30,8 +30,8 @@ async function GetMessage(authData,body) {
             req.headers.authorization = `bearer ${authData.token}`
             return req
         })
-        const responce = await API.get(`${baseURL}/message/GetMessage/${body._id}`,body)
-    return responce?.data
+        const response = await API.get(`${baseURL}/message/GetMessage/${body._id}`,body)
+    return response?.data
     } catch (error) {
         console.log(error);
     }
@@ -44,8 +44,8 @@ async function UpdateMsgStatus(authData,body) {
             req.headers.authorization = `bearer ${authData.token}`
             return req
         })
-        const responce = await API.put(`${baseURL}/message/UpdateMsgStatus`,body)
-        return responce?.status
+        const response = await API.put(`${baseURL}/message/UpdateMsgStatus`,body)
+        return response?.status
     } catch (error) {
         console.log(error);
     }
