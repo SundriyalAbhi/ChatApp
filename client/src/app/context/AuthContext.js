@@ -24,8 +24,8 @@ const { createContext, useReducer } = require("react")
 
 async function UserSignUp(body) {
     try {
-        const responce= await API.post(`${baseURL}/auth/signup`,body)
-        return responce?.status
+        const response= await API.post(`${baseURL}/auth/signup`,body)
+        return response?.status
     } catch (error) {
         console.log(error);
     }
@@ -33,8 +33,8 @@ async function UserSignUp(body) {
 
 async function UserSignIn(body) {
     try {
-        const responce= await API.post(`${baseURL}/auth/signin`,body)
-        return { status: responce?.status, data: responce?.data}
+        const response= await API.post(`${baseURL}/auth/signin`,body)
+        return { status: response?.status, data: response?.data}
     } catch (error) {
         console.log(error);
         return { status: error?.status}
@@ -44,8 +44,8 @@ async function UserSignIn(body) {
 
 async function getprofile(authData) {
     try {
-        const responce = await API.get(`${baseURL}/profile/getprofile/${authData.userId}`)
-        return responce?.data
+        const response = await API.get(`${baseURL}/profile/getprofile/${authData.userId}`)
+        return response?.data
     } catch (error) {
         console.log(error);
     }
@@ -53,39 +53,39 @@ async function getprofile(authData) {
 
 async function findAccount(body) {
     try {
-        const responce= await API.get(`${baseURL}/auth/FindAccount/${body.email}`)
-        return responce?.data
+        const response= await API.get(`${baseURL}/auth/FindAccount/${body.email}`)
+        return response?.data
     } catch (error) {
         console.log(error);
-        return error?.responce?.status
+        return error?.response?.status
     }
 }
 
 
 async function SENDOTP(body) {
     try {
-        const responce= await API.post(`${baseURL}/otp/sentOTP`,body)
-        return responce?.data
+        const response= await API.post(`${baseURL}/otp/sentOTP`,body)
+        return response?.data
     } catch (error) {
         console.log(error);
-        return error?.responce?.status
+        return error?.response?.status
     }
 }
 
 async function VERIFYOTP(body) {
     try {
-        const responce= await API.post(`${baseURL}/otp/verifyOTP`,body)
-        return responce?.data
+        const response= await API.post(`${baseURL}/otp/verifyOTP`,body)
+        return response?.data
     } catch (error) {
         console.log(error);
-        return error?.responce?.status
+        return error?.response?.status
     }
 }
 
 async function PasswordUpdate(body) {
     try {
-        const responce = await API.put(`${baseURL}/profile/updatepassword/`,body)
-        return responce?.status
+        const response = await API.put(`${baseURL}/profile/updatepassword/`,body)
+        return response?.status
     } catch (error) {
         console.log(error);
     }
@@ -93,8 +93,8 @@ async function PasswordUpdate(body) {
 
 async function deleteaccount(authData) {
     try {
-        const responce = await API.delete(`${baseURL}/profile/deleteprofile/${authData.userId}`)
-        return responce?.status
+        const response = await API.delete(`${baseURL}/profile/deleteprofile/${authData.userId}`)
+        return response?.status
     } catch (error) {
         console.log(error);
     }
@@ -102,8 +102,8 @@ async function deleteaccount(authData) {
 
 async function profileupdate(authData,body) {
     try {
-        const responce = await API.put(`${baseURL}/profile/updateprofile/${authData.userId}`,body)
-        return responce?.status
+        const response = await API.put(`${baseURL}/profile/updateprofile/${authData.userId}`,body)
+        return response?.status
     } catch (error) {
         console.log(error);
     }

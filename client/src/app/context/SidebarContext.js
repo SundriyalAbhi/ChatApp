@@ -14,8 +14,8 @@ async function getUserForSidebar(authData) {
             req.headers.authorization = `bearer ${authData.token}`
             return req
         })
-        const responce = await API.get(`${baseURL}/auth/getUsers`)
-        return responce?.data
+        const response = await API.get(`${baseURL}/auth/getUsers`)
+        return response?.data
     } catch (error) {
         console.log(error);
     }
@@ -29,10 +29,10 @@ async function SearchedUserForSidebar(authData,body) {
             return req
         })
 
-        const responce = await API.get(`${baseURL}/search/searchuser`,{
+        const response = await API.get(`${baseURL}/search/searchuser`,{
             params:{username:body.searchD}
         })
-        return responce?.data
+        return response?.data
     } catch (error) {
         console.log(error);
     }
