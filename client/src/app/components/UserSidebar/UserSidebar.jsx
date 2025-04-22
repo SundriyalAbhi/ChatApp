@@ -16,6 +16,7 @@ export const UserSidebar = ({setShowchats}) => {
   const [SearchData,SetSearchData] = useState({searchD:''})
   const { socket, onlineUsers } = useSocket();
   const [hover,Sethover] = useState()
+  const [ProfilePic,SetProfilePic] = useState()
   const router = useRouter()
   
   async function UserForSidebar() {
@@ -82,6 +83,10 @@ export const UserSidebar = ({setShowchats}) => {
   }
  }
 
+useEffect(()=>{
+  SetProfilePic(AuthData.ProfilePicture)
+},[])
+
  useEffect(() => {
   if (SearchData.searchD.trim() !== "") {
     const handler=setTimeout(() => {
@@ -116,7 +121,7 @@ useEffect(() => {
       <div className="flex flex-col justify-content-between" style={{ padding: "1rem",backgroundColor:"#090e19" }}>
         <div className="flex justify-content-between"><h2 className="text-white font-medium" style={{ color: "#FFFFFF" ,fontSize:"35px" }}>Chats</h2>
         <img
-              src={AuthData.ProfilePicture
+              src={ProfilePic
                 || "https://via.placeholder.com/30"}
               alt="Profile"
               className="rounded-circle w-12 h-12"
